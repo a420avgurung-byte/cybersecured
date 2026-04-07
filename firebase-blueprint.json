@@ -1,0 +1,33 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user progress, points, and earned badges.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Unique user ID from Firebase Auth" },
+        "displayName": { "type": "string", "description": "User's display name" },
+        "email": { "type": "string", "description": "User's email address" },
+        "points": { "type": "integer", "description": "Total points earned" },
+        "badges": { 
+          "type": "array", 
+          "items": { "type": "string" },
+          "description": "List of badge IDs earned"
+        },
+        "completedLessons": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of lesson IDs completed"
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "points", "badges", "completedLessons"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile document"
+    }
+  }
+}
